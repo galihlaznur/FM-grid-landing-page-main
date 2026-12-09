@@ -94,7 +94,6 @@ body {
 
   flex-direction: column;
   align-items: flex-end;
-  gap: 1.25rem;
   padding: 6rem 2.5rem 2rem;
   margin: 0;
   list-style: none;
@@ -116,7 +115,7 @@ body {
   display: none;
   position: fixed;
   inset: 0;
-  background-color: rgba(10, 25, 70, 0.35); 
+  background-color: rgba(10, 25, 70, 0.35);
   z-index: 10;
 }
 
@@ -223,13 +222,39 @@ body {
 }
 
 @media (max-width: 768px) {
+  body {
+    position: relative;
+  }
+
   .main {
-    grid-template-columns: 1fr; /* Hero di atas, Stats di bawah */
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .nav__links {
+    position: absolute;
+    inset: 0 0 auto 0;
+    width: 100%;
+    min-width: unset;
+    min-height: 50vh;
   }
 }
 
 @media (max-width: 480px) {
+  .main {
+    grid-template-rows: auto auto;
+  }
+
+  .nav__links {
+    min-height: auto;
+  }
+
   .stats {
-    grid-template-columns: 1fr; /* 4 kotak statistik tumpuk 1 kolom ke bawah */
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+  }
+
+  .stats__item {
+    min-height: 11rem;
   }
 }
